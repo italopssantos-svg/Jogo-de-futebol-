@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo de Futebol - Um emocionante jogo de futebol 2D com gráficos incríveis e gameplay viciante!">
+    <title>⚽ Jogo de Futebol - FIFA Street Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- TELA DE MENU -->
+    <div id="menu-screen">
+        <div class="menu-bg-animation">
+            <div class="floating-ball ball-1">⚽</div>
+            <div class="floating-ball ball-2">⚽</div>
+            <div class="floating-ball ball-3">⚽</div>
+            <div class="floating-ball ball-4">⚽</div>
+            <div class="stadium-lights"></div>
+        </div>
+        <div class="menu-content">
+            <div class="logo-container">
+                <h1 class="game-title">
+                    <span class="title-line1">FUTEBOL</span>
+                    <span class="title-line2">STREET EDITION</span>
+                </h1>
+                <div class="title-glow"></div>
+            </div>
+            
+            <div class="menu-options">
+                <div class="difficulty-section">
+                    <h3>DIFICULDADE</h3>
+                    <div class="difficulty-buttons">
+                        <button id="btn-easy" class="diff-btn active" data-difficulty="easy">FÁCIL</button>
+                        <button id="btn-medium" class="diff-btn" data-difficulty="medium">MÉDIO</button>
+                        <button id="btn-hard" class="diff-btn" data-difficulty="hard">DIFÍCIL</button>
+                    </div>
+                </div>
+                
+                <div class="time-section">
+                    <h3>TEMPO DE JOGO</h3>
+                    <div class="time-buttons">
+                        <button class="time-btn" data-time="60">1 MIN</button>
+                        <button class="time-btn active" data-time="120">2 MIN</button>
+                        <button class="time-btn" data-time="300">5 MIN</button>
+                    </div>
+                </div>
+
+                <button id="btn-play" class="play-button">
+                    <span class="btn-icon">⚽</span>
+                    <span class="btn-text">JOGAR</span>
+                    <div class="btn-shine"></div>
+                </button>
+                
+                <div class="controls-info">
+                    <p><strong>WASD</strong> ou <strong>SETAS</strong> - Mover</p>
+                    <p><strong>ESPAÇO</strong> - Chutar / Roubar bola</p>
+                    <p><strong>SHIFT</strong> - Sprint</p>
+                    <p><strong>P</strong> - Pausar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DE JOGO -->
+    <div id="game-screen" style="display: none;">
+        <!-- HUD -->
+        <div id="game-hud">
+            <div class="hud-team hud-team-left">
+                <div class="team-badge team-blue"></div>
+                <span class="team-name">AZUL FC</span>
+                <span id="score-left" class="score">0</span>
+            </div>
+            <div class="hud-center">
+                <div id="game-timer" class="timer">2:00</div>
+                <div id="half-indicator" class="half">1º TEMPO</div>
+            </div>
+            <div class="hud-team hud-team-right">
+                <span id="score-right" class="score">0</span>
+                <span class="team-name">VERMELHO FC</span>
+                <div class="team-badge team-red"></div>
+            </div>
+        </div>
+
+        <!-- CANVAS DO JOGO -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- MENSAGENS NO JOGO -->
+        <div id="goal-overlay" class="overlay" style="display:none;">
+            <div class="goal-text">
+                <span class="goal-word">GOOOL!</span>
+                <span id="goal-scorer" class="scorer-name"></span>
+            </div>
+        </div>
+
+        <div id="pause-overlay" class="overlay" style="display:none;">
+            <div class="pause-content">
+                <h2>⏸ PAUSADO</h2>
+                <button id="btn-resume" class="menu-btn">CONTINUAR</button>
+                <button id="btn-quit" class="menu-btn">SAIR</button>
+            </div>
+        </div>
+
+        <div id="halftime-overlay" class="overlay" style="display:none;">
+            <div class="halftime-content">
+                <h2>INTERVALO</h2>
+                <div class="halftime-score">
+                    <span class="ht-team">AZUL FC</span>
+                    <span id="ht-score" class="ht-score-num">0 - 0</span>
+                    <span class="ht-team">VERMELHO FC</span>
+                </div>
+                <button id="btn-second-half" class="menu-btn">2º TEMPO</button>
+            </div>
+        </div>
+
+        <div id="end-overlay" class="overlay" style="display:none;">
+            <div class="end-content">
+                <h2 id="end-title">FIM DE JOGO</h2>
+                <div class="end-score">
+                    <span class="end-team">AZUL FC</span>
+                    <span id="end-score-display" class="end-score-num">0 - 0</span>
+                    <span class="end-team">VERMELHO FC</span>
+                </div>
+                <div id="end-result" class="end-result"></div>
+                <div class="end-buttons">
+                    <button id="btn-replay" class="menu-btn">JOGAR NOVAMENTE</button>
+                    <button id="btn-menu" class="menu-btn">MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indicador de sprint -->
+        <div id="sprint-bar-container">
+            <div id="sprint-bar"></div>
+            <span>SPRINT</span>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
